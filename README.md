@@ -1,36 +1,88 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Secure Task API
 
-## Getting Started
+A secure RESTful API built using Next.js, TypeScript, MongoDB, and JWT Authentication.
 
-First, run the development server:
+## Features
+
+- User Registration and Login
+- JWT Authentication
+- HTTP-only Cookie Sessions
+- Password Hashing using bcryptjs
+- CRUD Operations for Tasks
+- Request Validation using Zod
+- Centralized Error Handling
+- Rate Limiting
+- MongoDB Atlas Integration
+
+## Tech Stack
+
+- Next.js 16
+- TypeScript
+- MongoDB Atlas
+- Mongoose
+- JWT (Jose)
+- bcryptjs
+- Zod
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a user |
+| POST | `/api/auth/login` | Login |
+| POST | `/api/auth/logout` | Logout |
+
+### Tasks
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Get all user tasks |
+| POST | `/api/tasks` | Create a task |
+| PATCH | `/api/tasks/[id]` | Update a task |
+| DELETE | `/api/tasks/[id]` | Delete a task |
+
+### Health
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check MongoDB connection |
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/aishuramesh07/secure-task-api.git
+```
+
+2. Install dependencies:
+
+```bash
+npm install
+```
+
+3. Create `.env.local` in the project root:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key_at_least_32_characters
+NODE_ENV=development
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+API endpoints were tested using Postman.
 
-## Learn More
+## Author
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Secure Task API – Internship Project
